@@ -1,0 +1,355 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "أحمد محمد",
+      "email": "admin@lanmarketplace.ye",
+      "role": "admin",
+      "phone": "+967 1 234 567",
+      "area": "صنعاء",
+      "created_at": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "فاطمة علي",
+      "email": "fatima@network.ye",
+      "role": "owner",
+      "phone": "+967 2 345 678",
+      "area": "عدن",
+      "created_at": "2024-01-15T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "محمد حسن",
+      "email": "mohammed@customer.ye",
+      "role": "customer",
+      "phone": "+967 3 456 789",
+      "area": "تعز",
+      "created_at": "2024-02-01T00:00:00Z"
+    }
+  ],
+  "networks": [
+    {
+      "id": 1,
+      "name": "شبكة صنعاء السريعة",
+      "owner_id": 2,
+      "area": "صنعاء",
+      "description": "شبكة إنترنت عالية السرعة مع تغطية ممتازة في جميع أنحاء صنعاء. نوفر خدمة موثوقة ودعم فني متواصل على مدار الساعة.",
+      "rating": 4.8,
+      "reviews_count": 125,
+      "image": "network1.jpg",
+      "features": ["فايبر أوبتك", "دعم 24/7", "سرعة عالية", "تغطية واسعة"],
+      "contact": {
+        "phone": "+967 1 234 567",
+        "email": "info@sanaaspeed.ye",
+        "address": "شارع الزبيري، صنعاء"
+      },
+      "location": {
+        "lat": 15.3694,
+        "lng": 44.1910
+      },
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "شبكة عدن المتقدمة",
+      "owner_id": 2,
+      "area": "عدن",
+      "description": "خدمة إنترنت موثوقة مع أحدث التقنيات في عدن. نستخدم تقنية 5G المتطورة لضمان أفضل تجربة للمستخدمين.",
+      "rating": 4.6,
+      "reviews_count": 89,
+      "image": "network2.jpg",
+      "features": ["تقنية 5G", "استقرار عالي", "أسعار منافسة", "خدمة عملاء ممتازة"],
+      "contact": {
+        "phone": "+967 2 345 678",
+        "email": "info@adenadvanced.ye",
+        "address": "كريتر، عدن"
+      },
+      "location": {
+        "lat": 12.7797,
+        "lng": 45.0365
+      },
+      "status": "active",
+      "created_at": "2024-01-15T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "شبكة تعز الذكية",
+      "owner_id": 2,
+      "area": "تعز",
+      "description": "شبكة ذكية مع خدمات متطورة وسرعات مذهلة. نستخدم الذكاء الاصطناعي لتحسين الأداء وضمان الاستقرار.",
+      "rating": 4.9,
+      "reviews_count": 156,
+      "image": "network3.jpg",
+      "features": ["AI مدمج", "حماية متقدمة", "سرعة فائقة", "تحسين تلقائي"],
+      "contact": {
+        "phone": "+967 4 456 789",
+        "email": "info@taizsmart.ye",
+        "address": "شارع جمال، تعز"
+      },
+      "location": {
+        "lat": 13.5795,
+        "lng": 44.0207
+      },
+      "status": "active",
+      "created_at": "2024-02-01T00:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "شبكة الحديدة الساحلية",
+      "owner_id": 2,
+      "area": "الحديدة",
+      "description": "خدمة إنترنت مميزة للمناطق الساحلية مع تغطية واسعة. مصممة خصيصاً لتحمل الظروف البيئية الساحلية.",
+      "rating": 4.4,
+      "reviews_count": 67,
+      "image": "network4.jpg",
+      "features": ["مقاومة الرطوبة", "تغطية ساحلية", "دعم متواصل", "معدات مقاومة للماء"],
+      "contact": {
+        "phone": "+967 3 567 890",
+        "email": "info@hodeidacoastal.ye",
+        "address": "الكورنيش، الحديدة"
+      },
+      "location": {
+        "lat": 14.7978,
+        "lng": 42.9545
+      },
+      "status": "active",
+      "created_at": "2024-02-15T00:00:00Z"
+    }
+  ],
+  "plans": [
+    {
+      "id": 1,
+      "network_id": 1,
+      "name": "الباقة الأساسية",
+      "description": "مثالية للاستخدام المنزلي البسيط",
+      "speed": "10 Mbps",
+      "download_speed": 10,
+      "upload_speed": 2,
+      "price": 3000,
+      "currency": "YER",
+      "duration": "شهر",
+      "data_limit": "unlimited",
+      "features": ["إنترنت غير محدود", "دعم فني", "تركيب مجاني"],
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "network_id": 1,
+      "name": "الباقة المتوسطة",
+      "description": "مناسبة للعائلات والاستخدام المتوسط",
+      "speed": "25 Mbps",
+      "download_speed": 25,
+      "upload_speed": 5,
+      "price": 5000,
+      "currency": "YER",
+      "duration": "شهر",
+      "data_limit": "unlimited",
+      "features": ["إنترنت غير محدود", "دعم فني 24/7", "تركيب مجاني", "راوتر مجاني"],
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "network_id": 1,
+      "name": "الباقة المتقدمة",
+      "description": "للاستخدام المكثف والشركات الصغيرة",
+      "speed": "50 Mbps",
+      "download_speed": 50,
+      "upload_speed": 10,
+      "price": 8000,
+      "currency": "YER",
+      "duration": "شهر",
+      "data_limit": "unlimited",
+      "features": ["إنترنت غير محدود", "دعم فني مخصص", "تركيب مجاني", "راوتر متقدم", "IP ثابت"],
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "network_id": 2,
+      "name": "الباقة الاقتصادية",
+      "description": "خيار اقتصادي للمبتدئين",
+      "speed": "5 Mbps",
+      "download_speed": 5,
+      "upload_speed": 1,
+      "price": 2500,
+      "currency": "YER",
+      "duration": "شهر",
+      "data_limit": "unlimited",
+      "features": ["إنترنت غير محدود", "دعم فني", "تركيب مجاني"],
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "network_id": 2,
+      "name": "الباقة العائلية",
+      "description": "مثالية للعائلات الكبيرة",
+      "speed": "20 Mbps",
+      "download_speed": 20,
+      "upload_speed": 4,
+      "price": 4500,
+      "currency": "YER",
+      "duration": "شهر",
+      "data_limit": "unlimited",
+      "features": ["إنترنت غير محدود", "دعم فني 24/7", "تركيب مجاني", "راوتر مجاني", "حماية للأطفال"],
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "network_id": 2,
+      "name": "الباقة التجارية",
+      "description": "للشركات والمكاتب",
+      "speed": "100 Mbps",
+      "download_speed": 100,
+      "upload_speed": 20,
+      "price": 12000,
+      "currency": "YER",
+      "duration": "شهر",
+      "data_limit": "unlimited",
+      "features": ["إنترنت غير محدود", "دعم فني مخصص", "تركيب احترافي", "معدات متقدمة", "IP ثابت", "SLA مضمون"],
+      "status": "active"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1001,
+      "user_id": 3,
+      "items": [
+        {
+          "network_id": 1,
+          "plan_id": 2,
+          "quantity": 1,
+          "price": 5000
+        }
+      ],
+      "total_amount": 5000,
+      "currency": "YER",
+      "status": "completed",
+      "payment_method": "yemen_wallet",
+      "payment_details": {
+        "wallet_number": "777123456",
+        "transaction_id": "TXN001"
+      },
+      "created_at": "2024-03-01T10:30:00Z",
+      "completed_at": "2024-03-01T10:35:00Z"
+    },
+    {
+      "id": 1002,
+      "user_id": 3,
+      "items": [
+        {
+          "network_id": 2,
+          "plan_id": 5,
+          "quantity": 1,
+          "price": 4500
+        }
+      ],
+      "total_amount": 4500,
+      "currency": "YER",
+      "status": "pending",
+      "payment_method": "amcode_card",
+      "payment_details": {
+        "card_number": "****1234",
+        "transaction_id": "TXN002"
+      },
+      "created_at": "2024-03-02T14:20:00Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "network_id": 1,
+      "user_id": 3,
+      "rating": 5,
+      "title": "خدمة ممتازة",
+      "comment": "خدمة ممتازة وسرعة عالية، أنصح بها بشدة. الدعم الفني متجاوب جداً والسعر مناسب.",
+      "created_at": "2024-03-01T15:00:00Z"
+    },
+    {
+      "id": 2,
+      "network_id": 1,
+      "user_id": 2,
+      "rating": 4,
+      "title": "جيدة جداً",
+      "comment": "جيدة جداً ولكن يمكن تحسين خدمة العملاء قليلاً. السرعة مستقرة والسعر معقول.",
+      "created_at": "2024-03-02T09:30:00Z"
+    },
+    {
+      "id": 3,
+      "network_id": 2,
+      "user_id": 3,
+      "rating": 5,
+      "title": "تجربة رائعة",
+      "comment": "تجربة رائعة مع هذه الشبكة. السرعة كما هو موعود والاستقرار ممتاز.",
+      "created_at": "2024-03-03T11:45:00Z"
+    },
+    {
+      "id": 4,
+      "network_id": 3,
+      "user_id": 2,
+      "rating": 5,
+      "title": "الأفضل في المنطقة",
+      "comment": "بلا شك الأفضل في المنطقة. التقنيات المستخدمة متطورة جداً والخدمة احترافية.",
+      "created_at": "2024-03-04T16:20:00Z"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "yemen_wallet",
+      "name": "المحفظة اليمنية",
+      "type": "mobile_wallet",
+      "icon": "fas fa-mobile-alt",
+      "description": "ادفع باستخدام محفظتك اليمنية",
+      "supported_wallets": ["يمن موبايل", "سبأفون", "MTN"],
+      "fees": 0,
+      "status": "active"
+    },
+    {
+      "id": "amcode_card",
+      "name": "بطاقة AMCode",
+      "type": "prepaid_card",
+      "icon": "fas fa-credit-card",
+      "description": "ادفع باستخدام بطاقة AMCode المدفوعة مسبقاً",
+      "fees": 50,
+      "status": "active"
+    },
+    {
+      "id": "bank_transfer",
+      "name": "تحويل بنكي",
+      "type": "bank_transfer",
+      "icon": "fas fa-university",
+      "description": "تحويل مباشر من حسابك البنكي",
+      "fees": 100,
+      "status": "active"
+    }
+  ],
+  "settings": {
+    "site_name": "LAN Marketplace",
+    "site_description": "أول منصة يمنية لخدمات الإنترنت",
+    "contact_email": "info@lanmarketplace.ye",
+    "contact_phone": "+967 1 234 567",
+    "address": "صنعاء، اليمن",
+    "social_media": {
+      "facebook": "https://facebook.com/lanmarketplace",
+      "twitter": "https://twitter.com/lanmarketplace",
+      "instagram": "https://instagram.com/lanmarketplace",
+      "linkedin": "https://linkedin.com/company/lanmarketplace"
+    },
+    "features": {
+      "dark_mode": true,
+      "multi_language": false,
+      "notifications": true,
+      "reviews": true,
+      "cart": true,
+      "wishlist": false
+    }
+  },
+  "statistics": {
+    "total_networks": 50,
+    "total_users": 1000,
+    "total_orders": 5000,
+    "total_revenue": 25000000,
+    "average_rating": 4.7,
+    "active_subscriptions": 3500
+  }
+}

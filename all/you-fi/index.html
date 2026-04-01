@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>LAN Marketplace - سوق كروت الشبكة</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span>You-Fi</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#networks" class="nav-link">الشبكات</a>
+                <a href="#about" class="nav-link">عن الموقع</a>
+                <a href="#contact" class="nav-link">اتصل بنا</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="user-menu">
+                    <button class="login-btn" id="loginBtn">تسجيل الدخول</button>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <span class="user-name" id="userName"></span>
+                        <a href="#" id="dashboardLink">لوحة التحكم</a>
+                        <a href="#" id="logoutBtn">تسجيل الخروج</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-particles"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">You-Fi</span>
+                <br>سوق كروت الشبكة الأول في اليمن
+            </h1>
+            <p class="hero-subtitle">
+                اكتشف أفضل شبكات الإنترنت في منطقتك واشترِ الباقة المناسبة لك
+            </p>
+            <div class="hero-search">
+                <div class="search-container">
+                    <input type="text" id="heroSearch" placeholder="ابحث عن شبكة في منطقتك...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalNetworks">50+</span>
+                    <span class="stat-label">شبكة متاحة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalUsers">1000+</span>
+                    <span class="stat-label">عميل راضي</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalOrders">5000+</span>
+                    <span class="stat-label">عملية شراء</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Networks Section -->
+    <section id="networks" class="networks-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الشبكات المتاحة</h2>
+                <p class="section-subtitle">اختر من بين أفضل شبكات الإنترنت في منطقتك</p>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>المنطقة:</label>
+                    <select id="areaFilter">
+                        <option value="">جميع المناطق</option>
+                        <option value="صنعاء">صنعاء</option>
+                        <option value="اب">اب</option>
+                        <option value="تعز">تعز</option>
+                        <option value="الحديدة">الحديدة</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>السعر:</label>
+                    <select id="priceFilter">
+                        <option value="">جميع الأسعار</option>
+                        <option value="low">أقل من 5000 ريال</option>
+                        <option value="medium">5000 - 10000 ريال</option>
+                        <option value="high">أكثر من 10000 ريال</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>التقييم:</label>
+                    <select id="ratingFilter">
+                        <option value="">جميع التقييمات</option>
+                        <option value="5">5 نجوم</option>
+                        <option value="4">4+ نجوم</option>
+                        <option value="3">3+ نجوم</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>السرعة:</label>
+                    <select id="speedFilter">
+                        <option value="">جميع السرعات</option>
+                        <option value="basic">أساسية (1-10 Mbps)</option>
+                        <option value="standard">متوسطة (10-50 Mbps)</option>
+                        <option value="premium">عالية (50+ Mbps)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Networks Grid -->
+            <div class="networks-grid" id="networksGrid">
+                <!-- Networks will be loaded here -->
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="load-more-btn" id="loadMoreBtn">عرض المزيد</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">خريطة الشبكات التفاعلية</h2>
+            <div class="map-container">
+                <div id="interactiveMap" class="interactive-map">
+                    <!-- Simple map visualization -->
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>خريطة تفاعلية لعرض مواقع الشبكات</p>
+                        <div class="map-markers">
+                            <div class="marker" data-network="1" style="top: 30%; left: 40%;">
+                                <i class="fas fa-wifi"></i>
+                                <span class="marker-tooltip">شبكة الثورة</span>
+                            </div>
+                            <div class="marker" data-network="2" style="top: 60%; left: 70%;">
+                                <i class="fas fa-wifi"></i>
+                                <span class="marker-tooltip">شبكة تيرا-نت</span>
+                            </div>
+                            <div class="marker" data-network="3" style="top: 45%; left: 25%;">
+                                <i class="fas fa-wifi"></i>
+                                <span class="marker-tooltip">شبكة قلعة القاهرة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">عن You-Fi</h2>
+                    <p>
+                        نحن أول منصة يمنية متخصصة في ربط مقدمي خدمات الإنترنت بالعملاء. 
+                        نهدف إلى تسهيل عملية البحث عن أفضل شبكات الإنترنت وأكثرها موثوقية في جميع أنحاء اليمن.
+                    </p>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>أمان وموثوقية</h3>
+                            <p>جميع الشبكات مفحوصة ومعتمدة</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-clock"></i>
+                            <h3>خدمة 24/7</h3>
+                            <p>دعم فني متواصل</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <h3>أسعار تنافسية</h3>
+                            <p>أفضل الأسعار في السوق</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h3>سرعات عالية</h3>
+                            <p>اتصال سريع ومستقر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>الهاتف</h3>
+                            <p>+967 783292464</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>البريد الإلكتروني</h3>
+                            <p><a href="0s3maaa@gmail.com" class="__cf_email__" data-cfemail="gmail">[0s3maaa@gmail.com]</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>العنوان</h3>
+                            <p>اب، اليمن</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="الاسم" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <textarea placeholder="الرسالة" rows="5" required></textarea>
+                    <button type="submit">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>تطوير:
+                    <br> م/ اسامة الشرعبي </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" id="closeLoginModal">&times;</span>
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+                <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+                <select id="loginRole">
+                    <option value="customer">عميل</option>
+                    <option value="owner">صاحب شبكة</option>
+                    <option value="admin">مدير</option>
+                </select>
+                <button type="submit">تسجيل الدخول</button>
+            </form>
+            <p>ليس لديك حساب؟ <a href="#" id="showRegisterModal">سجل الآن</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close" id="closeRegisterModal">&times;</span>
+            <h2>إنشاء حساب جديد</h2>
+            <form id="registerForm">
+                <input type="text" id="registerName" placeholder="الاسم الكامل" required>
+                <input type="email" id="registerEmail" placeholder="البريد الإلكتروني" required>
+                <input type="password" id="registerPassword" placeholder="كلمة المرور" required>
+                <input type="tel" id="registerPhone" placeholder="رقم الهاتف" required>
+                <select id="registerArea">
+                    <option value="">اختر المنطقة</option>
+                    <option value="صنعاء">صنعاء</option>
+                    <option value="اب">اب</option>
+                    <option value="تعز">تعز</option>
+                    <option value="الحديدة">الحديدة</option>
+                </select>
+                <select id="registerRole">
+                    <option value="customer">عميل</option>
+                    <option value="owner">صاحب شبكة</option>
+                </select>
+                <button type="submit">إنشاء الحساب</button>
+            </form>
+            <p>لديك حساب؟ <a href="#" id="showLoginModal">سجل الدخول</a></p>
+        </div>
+    </div>
+
+    <!-- Network Details Modal -->
+    <div class="modal" id="networkModal">
+        <div class="modal-content large">
+            <span class="close" id="closeNetworkModal">&times;</span>
+            <div id="networkDetails">
+                <!-- Network details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content large">
+            <span class="close" id="closeCartModal">&times;</span>
+            <h2>سلة المشتريات</h2>
+            <div id="cartItems">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-total">
+                <h3>المجموع: <span id="cartTotal">0</span> ريال</h3>
+                <button class="checkout-btn" id="checkoutBtn">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="./script.js"></script>
+</body>
+</html>

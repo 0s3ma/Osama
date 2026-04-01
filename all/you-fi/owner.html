@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>لوحة صاحب الشبكة - LAN Marketplace</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .owner-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        
+        .owner-sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            padding: 2rem 1rem;
+            border-right: 1px solid var(--border-color);
+        }
+        
+        .owner-content {
+            flex: 1;
+            padding: 2rem;
+            background: var(--bg-primary);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-medium);
+            text-align: center;
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+        }
+        
+        .owner-table {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .table-header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-content {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            margin: 0 0.25rem;
+            font-size: 0.8rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .btn-edit {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-view {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-inactive {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .owner-container {
+                flex-direction: column;
+            }
+            
+            .owner-sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                gap: 1rem;
+            }
+            
+            .sidebar-menu li {
+                margin-bottom: 0;
+                min-width: 150px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-network-wired"></i>
+                <span>LAN Marketplace</span>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="login-btn">العودة للموقع</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="owner-container">
+        <!-- Sidebar -->
+        <aside class="owner-sidebar">
+            <h2 style="margin-bottom: 2rem; color: var(--secondary-color);">
+                <i class="fas fa-user-tie"></i>
+                لوحة صاحب الشبكة
+            </h2>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" class="menu-link active" data-section="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        الإحصائيات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="networks">
+                        <i class="fas fa-network-wired"></i>
+                        شبكاتي
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="plans">
+                        <i class="fas fa-list"></i>
+                        إدارة الباقات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="orders">
+                        <i class="fas fa-shopping-cart"></i>
+                        الطلبات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="reviews">
+                        <i class="fas fa-star"></i>
+                        التقييمات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="profile">
+                        <i class="fas fa-user"></i>
+                        الملف الشخصي
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="owner-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h1>إحصائيات شبكاتي</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--secondary-color);">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">شبكاتي النشطة</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--primary-color);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">245</div>
+                        <div class="stat-label">إجمالي العملاء</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--accent-color);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">الطلبات هذا الشهر</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--success-color);">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-number">450K</div>
+                        <div class="stat-label">الإيرادات (ريال)</div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="owner-table">
+                    <div class="table-header">
+                        <h3>الطلبات الأخيرة</h3>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>الباقة</th>
+                                    <th>المبلغ</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1001</td>
+                                    <td>أحمد محمد</td>
+                                    <td>الباقة المتوسطة</td>
+                                    <td>5,000 ريال</td>
+                                    <td>2024-03-01</td>
+                                    <td><span class="status-badge status-active">مكتمل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#1002</td>
+                                    <td>فاطمة علي</td>
+                                    <td>الباقة الأساسية</td>
+                                    <td>3,000 ريال</td>
+                                    <td>2024-03-02</td>
+                                    <td><span class="status-badge status-pending">قيد التنفيذ</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Networks Management Section -->
+            <section id="networks" class="section">
+                <h1>إدارة شبكاتي</h1>
+                
+                <div class="owner-table">
+                    <div class="table-header">
+                        <h3>قائمة شبكاتي</h3>
+                        <button class="login-btn" onclick="showAddNetworkForm()">
+                            <i class="fas fa-plus"></i>
+                            إضافة شبكة جديدة
+                        </button>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم الشبكة</th>
+                                    <th>المنطقة</th>
+                                    <th>عدد الباقات</th>
+                                    <th>التقييم</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>صنعاء</td>
+                                    <td>3 باقات</td>
+                                    <td>4.8 ⭐</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>شبكة عدن المتقدمة</td>
+                                    <td>عدن</td>
+                                    <td>3 باقات</td>
+                                    <td>4.6 ⭐</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Network Form (Hidden by default) -->
+                <div id="addNetworkForm" style="display: none; margin-top: 2rem;">
+                    <div class="owner-table">
+                        <div class="table-header">
+                            <h3>إضافة شبكة جديدة</h3>
+                            <button class="login-btn" onclick="hideAddNetworkForm()">إلغاء</button>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <form>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>اسم الشبكة:</label>
+                                        <input type="text" placeholder="أدخل اسم الشبكة" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>المنطقة:</label>
+                                        <select required>
+                                            <option value="">اختر المنطقة</option>
+                                            <option value="صنعاء">صنعاء</option>
+                                            <option value="عدن">عدن</option>
+                                            <option value="تعز">تعز</option>
+                                            <option value="الحديدة">الحديدة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>وصف الشبكة:</label>
+                                    <textarea placeholder="أدخل وصف مفصل للشبكة" required></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>رقم الهاتف:</label>
+                                        <input type="tel" placeholder="+967 1 234 567" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>البريد الإلكتروني:</label>
+                                        <input type="email" placeholder="info@network.ye" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>العنوان:</label>
+                                    <input type="text" placeholder="العنوان التفصيلي" required>
+                                </div>
+                                
+                                <button type="submit" class="login-btn">إضافة الشبكة</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plans Management Section -->
+            <section id="plans" class="section">
+                <h1>إدارة الباقات</h1>
+                
+                <div class="owner-table">
+                    <div class="table-header">
+                        <h3>قائمة الباقات</h3>
+                        <button class="login-btn" onclick="showAddPlanForm()">
+                            <i class="fas fa-plus"></i>
+                            إضافة باقة جديدة
+                        </button>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم الباقة</th>
+                                    <th>الشبكة</th>
+                                    <th>السرعة</th>
+                                    <th>السعر</th>
+                                    <th>المدة</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>الباقة الأساسية</td>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>10 Mbps</td>
+                                    <td>3,000 ريال</td>
+                                    <td>شهر</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>الباقة المتوسطة</td>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>25 Mbps</td>
+                                    <td>5,000 ريال</td>
+                                    <td>شهر</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Plan Form (Hidden by default) -->
+                <div id="addPlanForm" style="display: none; margin-top: 2rem;">
+                    <div class="owner-table">
+                        <div class="table-header">
+                            <h3>إضافة باقة جديدة</h3>
+                            <button class="login-btn" onclick="hideAddPlanForm()">إلغاء</button>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <form>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>اسم الباقة:</label>
+                                        <input type="text" placeholder="مثال: الباقة الذهبية" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>الشبكة:</label>
+                                        <select required>
+                                            <option value="">اختر الشبكة</option>
+                                            <option value="1">شبكة صنعاء السريعة</option>
+                                            <option value="2">شبكة عدن المتقدمة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>وصف الباقة:</label>
+                                    <textarea placeholder="وصف مفصل للباقة ومميزاتها" required></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>سرعة التحميل (Mbps):</label>
+                                        <input type="number" placeholder="25" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>سرعة الرفع (Mbps):</label>
+                                        <input type="number" placeholder="5" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>السعر (ريال):</label>
+                                        <input type="number" placeholder="5000" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>المدة:</label>
+                                        <select required>
+                                            <option value="شهر">شهر</option>
+                                            <option value="3 أشهر">3 أشهر</option>
+                                            <option value="6 أشهر">6 أشهر</option>
+                                            <option value="سنة">سنة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="login-btn">إضافة الباقة</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="section">
+                <h1>إدارة الطلبات</h1>
+                
+                <div class="owner-table">
+                    <div class="table-header">
+                        <h3>جميع الطلبات</h3>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>الشبكة</th>
+                                    <th>الباقة</th>
+                                    <th>المبلغ</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1001</td>
+                                    <td>أحمد محمد</td>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>الباقة المتوسطة</td>
+                                    <td>5,000 ريال</td>
+                                    <td>2024-03-01</td>
+                                    <td><span class="status-badge status-active">مكتمل</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#1002</td>
+                                    <td>فاطمة علي</td>
+                                    <td>شبكة عدن المتقدمة</td>
+                                    <td>الباقة العائلية</td>
+                                    <td>4,500 ريال</td>
+                                    <td>2024-03-02</td>
+                                    <td><span class="status-badge status-pending">قيد التنفيذ</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-edit">تحديث</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews" class="section">
+                <h1>التقييمات والمراجعات</h1>
+                
+                <div class="owner-table">
+                    <div class="table-header">
+                        <h3>تقييمات شبكاتي</h3>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الشبكة</th>
+                                    <th>العميل</th>
+                                    <th>التقييم</th>
+                                    <th>التعليق</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>أحمد محمد</td>
+                                    <td>⭐⭐⭐⭐⭐</td>
+                                    <td>خدمة ممتازة وسرعة عالية، أنصح بها بشدة</td>
+                                    <td>2024-03-01</td>
+                                    <td>
+                                        <button class="action-btn btn-view">رد</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>شبكة عدن المتقدمة</td>
+                                    <td>فاطمة علي</td>
+                                    <td>⭐⭐⭐⭐☆</td>
+                                    <td>جيدة جداً ولكن يمكن تحسين خدمة العملاء</td>
+                                    <td>2024-03-02</td>
+                                    <td>
+                                        <button class="action-btn btn-view">رد</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <h1>الملف الشخصي</h1>
+                
+                <div class="owner-table">
+                    <div class="table-header">
+                        <h3>معلوماتي الشخصية</h3>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <form>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>الاسم الكامل:</label>
+                                    <input type="text" value="أحمد محمد علي" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني:</label>
+                                    <input type="email" value="ahmed@network.ye" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>رقم الهاتف:</label>
+                                    <input type="tel" value="+967 1 234 567" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>المنطقة:</label>
+                                    <select required>
+                                        <option value="صنعاء" selected>صنعاء</option>
+                                        <option value="عدن">عدن</option>
+                                        <option value="تعز">تعز</option>
+                                        <option value="الحديدة">الحديدة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>العنوان:</label>
+                                <textarea>شارع الزبيري، صنعاء، اليمن</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>نبذة عني:</label>
+                                <textarea>صاحب شبكة إنترنت مع خبرة 10 سنوات في مجال الاتصالات وتقنية المعلومات</textarea>
+                            </div>
+                            
+                            <button type="submit" class="login-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const themeIcon = document.querySelector('#themeToggle i');
+        themeIcon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        // Sidebar navigation
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Form functions
+        function showAddNetworkForm() {
+            document.getElementById('addNetworkForm').style.display = 'block';
+        }
+
+        function hideAddNetworkForm() {
+            document.getElementById('addNetworkForm').style.display = 'none';
+        }
+
+        function showAddPlanForm() {
+            document.getElementById('addPlanForm').style.display = 'block';
+        }
+
+        function hideAddPlanForm() {
+            document.getElementById('addPlanForm').style.display = 'none';
+        }
+
+        // Mock functionality for buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent;
+                alert(`تم النقر على: ${action}`);
+            });
+        });
+
+        // Form submissions
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('تم حفظ البيانات بنجاح!');
+            });
+        });
+    </script>
+</body>
+</html>

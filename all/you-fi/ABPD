@@ -1,0 +1,1904 @@
+[٢٣/‏٩, ٢:٤٩ ص] حامد سان: شرح مفصل لملف **style.css**:
+
+## 1. استيراد الخطوط (Google Fonts)
+```css
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+```
+- يستخدم خط "Cairo" المناسب للغة العربية بأوزان مختلفة (خفيف، عادي، متوسط، غامق)
+
+## 2. المتغيرات CSS (CSS Variables)
+```css
+:root {
+    /* Light Theme Colors */
+    --primary-color: #2563eb;        /* اللون الأساسي (أزرق) */
+    --primary-dark: #1d4ed8;         /* نسخة غامقة من اللون الأساسي */
+    --secondary-color: #10b981;      /* اللون الثانوي (أخضر) */
+    --accent-color: #f59e0b;         /* لون التمييز (برتقالي) */
+    /* ... ألوان أخرى */
+}
+```
+- **`:root`**: يحدد متغيرات CSS قابلة لإعادة الاستخدام في جميع أنحاء التطبيق
+- **النظام اللوني**: يستخدم نظام ألوان متكامل مع ألوان أساسية وثانوية
+
+## 3. النسخة الداكنة (Dark Theme)
+```css
+[data-theme="dark"] {
+    --bg-primary: #0f172a;           /* خلفية رئيسية داكنة */
+    --text-primary: #f8fafc;         /* نص رئيسي فاتح */
+    /* ... باقي الألوان للوضع الداكن */
+}
+```
+- **`[data-theme="dark"]`**: يطبق الألوان الداكنة عندما يكون السمة داكنة
+- **نظام متكامل**: يغير جميع الألوان لتناسب الوضع الداكن
+
+## 4. إعادة الضبط والأنماط الأساسية (Reset and Base Styles)
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+```
+- **`box-sizing: border-box`**: يجعل الحسابات الهندسية للعناصر أكثر منطقية
+- **إعادة الضبط**: يزيل الهوامش والحشوات الافتراضية للمتصفح
+
+## 5. التنقل (Navigation)
+```css
+.navbar {
+    position: fixed;
+    top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+```
+- **`position: fixed`**: يثبت شريط التنقل في أعلى الصفحة
+- **`backdrop-filter: blur(10px)`**: تأثير ضبابي خلف الشريط
+- **`z-index: 1000`**: يضمن بقاء الشريط فوق جميع العناصر
+
+## 6. قسم البطل (Hero Section)
+```css
+.hero {
+    min-height: 100vh;
+    background: var(--gradient-primary);
+}
+```
+- **`min-height: 100vh`**: يغطي ارتفاع الشاشة بالكامل
+- **تأثيرات متحركة**: يحتوي على جسيمات متحركة وخلفية متدرجة
+
+## 7. الشبكات والبطاقات (Networks Section)
+```css
+.network-card {
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+.network-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+```
+- **تأثيرات hover**: عند المرور على البطاقة، تتحرك لأعلى وتظهر ظل
+- **`transition`**: يجعل الحركة سلسة
+
+## 8. الخريطة التفاعلية (Interactive Map)
+```css
+.marker {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+}
+```
+- **تأثير النبض**: يجعل العلامات على الخريطة تومض بشكل متكرر
+- **`animation`**: يتحكم في توقيت وتكرار الحركة
+
+## 9. النماذج (Modals)
+```css
+.modal {
+    display: none;
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+```
+- **`position: fixed`**: يثبت النافذة فوق المحتوى
+- **`backdrop-filter`**: تأثير ضبابي خلف النافذة
+
+## 10. التصميم المتجاوب (Responsive Design)
+```css
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+    }
+    .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+    }
+}
+```
+- **وسائط الاستعلام**: تتكيف التصميم مع أحجام الشاشات المختلفة
+- **قائمة الجوال**: تتحول القائمة إلى عمودي على الشاشات الصغيرة
+
+## 11. الفئات المساعدة (Utility Classes)
+```css
+.text-center { text-align: center; }
+.hidden { display: none !important; }
+.fade-in { animation: fadeIn 0.5s ease-in; }
+```
+- **فئات قابلة لإعادة الاستخدام**: تبسيط التنسيقات الشائعة
+- **`!important`**: يضمن تطبيق النمط حتى مع وجود أنماط أخرى
+
+## 12. شريط التمرير المخصص (Custom Scrollbar)
+```css
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: var(--radius-full);
+}
+```
+- **تخصيص المظهر**: يجعل شريط التمرير يتناسب مع تصميم الموقع
+
+## الميزات الرئيسية في التصميم:
+
+### 1. **النظام اللوني المتكامل**
+- ألوان متناسقة مع تعريفات للوضع الفاتح والداكن
+- استخدام المتغيرات لتسهيل التعديل
+
+### 2. **التصميم المتجاوب**
+- يتكامل مع جميع أحجام الشاشات
+- تنقل مخصص للجوال
+
+### 3. **الحركات والتأثيرات**
+- انتقالات سلسة بين الحالات
+- تأثيرات hover محسنة
+- حركات دخول للعناصر
+
+### 4. **التنظيم الهيكلي**
+- استخدام Grid و Flexbox للتخطيط
+- تباعد متسق باستخدام المتغيرات
+- نظام ظلال متدرج
+
+### 5. **إمكانية الوصول**
+- تباين ألوان جيد
+- أحجام نصوص مناسبة
+- تنقل سلس
+
+هذا التصميم يتبع أفضل الممارسات الحديثة في تطوير الويب ويوفر تجربة مستخدم ممتازة على جميع الأجهزة.
+[٢٣/‏٩, ٢:٥٠ ص] حامد سان: # الشرح التفصيلي لأول 100 سطر من الـ CSS
+
+## السطور 1-3: استيراد الخطوط
+```css
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+```
+**الشرح**:
+- `@import` تستورد خطوط من خدمة Google Fonts
+- `Cairo` خط مصمم خصيصاً للغة العربية
+- `wght@300;400;600;700` تحدد الأوزان المتاحة للخط (خفيف، عادي، متوسط، غامق)
+- `display=swap` يضمن عرض المحتوى حتى قبل تحميل الخط
+
+**لماذا عملناها**: لتوفير خط عربي جميل ومتناسق مع التصميم
+
+## السطور 5-35: المتغيرات CSS (السمة الفاتحة)
+```css
+:root {
+    /* Light Theme Colors */
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary-color: #10b981;
+    --accent-color: #f59e0b;
+    --danger-color: #ef4444;
+    --success-color: #22c55e;
+    --warning-color: #f59e0b;
+   
+    /* Neutral Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-heavy: 0 20px 25px rgba(0, 0, 0, 0.1);
+   
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+```
+
+**الشرح التفصيلي**:
+
+### الألوان الأساسية:
+- `--primary-color: #2563eb` - اللون الأزرق الأساسي للموقع
+- `--primary-dark: #1d4ed8` - نسخة غامقة للتفاعلات مثل hover
+- `--secondary-color: #10b981` - اللون الأخضر للإجراءات الثانوية
+- `--accent-color: #f59e0b` - اللون البرتقالي للتمييز
+
+### ألوان الحالة:
+- `--danger-color: #ef4444` - للأخطار والحذف
+- `--success-color: #22c55e` - للنجاح والإنجاز
+- `--warning-color: #f59e0b` - للتحذيرات
+
+### الألوان المحايدة:
+- `--bg-primary: #ffffff` - الخلفية الرئيسية
+- `--bg-secondary: #f8fafc` - خلفية ثانوية للعناصر
+- `--bg-tertiary: #f1f5f9` - خلفية ثلاثية للتمايز
+- `--text-primary: #1e293b` - النص الرئيسي (أغمق)
+- `--text-secondary: #64748b` - النص الثانوي (متوسط)
+- `--text-muted: #94a3b8` - النص الباهت (للنصوص غير المهمة)
+
+### الظلال:
+- `--shadow-light` - ظل خفيف للعناصر الصغيرة
+- `--shadow-medium` - ظل متوسط للبطاقات
+- `--shadow-heavy` - ظل قوي للتأكيد
+
+### التدرجات:
+- `--gradient-primary` - تدرج أزرق-بنفسجي للعناصر الرئيسية
+- `--gradient-secondary` - تدرج وردي-أحمر للعناصر الثانوية
+- `--gradient-accent` - تدرج أزرق فاتح للتمييز
+
+**لماذا عملناها**:
+1. **التوحيد**: ضبط جميع الألوان في مكان واحد
+2. **الصيانة**: تغيير اللون في مكان واحد يؤثر على الموقع كله
+3. **التماسك**: تأكد من تناسق الألوان في التصميم
+4. **المرونة**: سهولة التحويل بين السمة الفاتحة والداكنة
+
+## السطور 37-47: السمة الداكنة
+```css
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-color: #475569;
+    --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-heavy: 0 20px 25px rgba(0, 0, 0, 0.3);
+}
+```
+
+**الشرح**:
+- `[data-theme="dark"]` - يطبق هذه الألوان عندما يكون السمة داكنة
+- الألوان الداكنة تعتمد على درجات الأزرق الداكن والرمادي
+- النص يصبح فاتحاً على خلفية داكنة
+- الظلال تصبح أكثر شفافية لتتناسب مع الخلفية الداكنة
+
+**لماذا عملناها**: لدعم الوضع الداكن لتجربة مستخدم أفضل في الإضاءة المنخفضة
+
+## السطور 49-67: إعادة الضبط والأنماط الأساسية
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+```
+
+**الشرح التفصيلي**:
+
+### `*` (Universal Selector):
+- `margin: 0` - يزيل الهوامش الافتراضية لجميع العناصر
+- `padding: 0` - يزيل الحشوات الافتراضية
+- `box-sizing: border-box` - يجعل width و height يشملان padding و border
+
+**لماذا `box-sizing: border-box` مهم**:
+بدونه، إذا أعطينا عنصر width: 100px و padding: 10px، سيكون العرض الفعلي 120px. مع border-box، يبقى 100px.
+
+### `html`:
+- `scroll-behavior: smooth` - يجعل التمرير سلساً عند النقر على روابط الـ anchor
+- `font-size: 16px` - يحدد حجم الخط الأساسي (1rem = 16px)
+
+### `body`:
+- `font-family: 'Cairo', sans-serif` - يطبق الخط العربي مع fallback لخط sans-serif
+- `background-color: var(--bg-primary)` - يستخدم المتغير للخلفية
+- `color: var(--text-primary)` - يستخدم المتغير للون النص
+- `line-height: 1.6` - يزيد المسافة بين الأسطر للقراءة الأفضل
+- `transition` - يجعل الانتقال بين السمات سلساً
+
+**لماذا عملناها**: لإعداد بيئة أساسية متسقة وسهلة الصيانة للموقع كله
+
+هذه أول 100 سطر تغطي أساسيات التصميم والنظام اللوني والتهيئة الأساسية للموقع. هل تريدني أن أكمل شرح الـ 100 سطر التالية؟
+[٢٣/‏٩, ٢:٥٠ ص] حامد سان: # الشرح التفصيلي للـ 100 سطر التالية من الـ CSS (السطور 69-169)
+
+## السطور 69-85: التباعد والحاويات
+```css
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+```
+
+**الشرح التفصيلي**:
+
+### `.container`:
+- `max-width: 1200px` - يحدد أقصى عرض للحاوية بـ 1200 بكسل
+- `margin: 0 auto` - يوسّط الحاوية أفقياً (auto للجانبين الأيمن والأيسر)
+- `padding: 0 var(--spacing-md)` - حشوة رأسية 0، أفقية بقيمة المتغير (1rem)
+
+**لماذا عملناها**: لتوفير حاوية مركزة للمحتوى تحافظ على التناسق في جميع الصفحات
+
+## السطور 87-104: التنسيقات النصية (Typography)
+```css
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-secondary);
+}
+
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+```
+
+**الشرح التفصيلي**:
+
+### عناوين h1-h6:
+- `font-weight: 700` - يجعل جميع العناوين غامقة (bold)
+- `line-height: 1.2` - مسافة أقل بين الأسطر للعناوين (أكثر إحكاما)
+- `margin-bottom: var(--spacing-md)` - هامش سفلي ثابت (1rem)
+
+**مقياس العناوين**:
+- `h1: 2.5rem` = 40px (الأكبر)
+- `h2: 2rem` = 32px
+- `h3: 1.5rem` = 24px
+- `h4: 1.25rem` = 20px
+- `h5: 1.125rem` = 18px
+- `h6: 1rem` = 16px (مساوي للنص العادي)
+
+### الفقرة (p):
+- `margin-bottom: var(--spacing-md)` - هامش سفلي بين الفقرات
+- `color: var(--text-secondary)` - لون نص ثانوي (أفتح من العناوين)
+
+### النص المتدرج (.gradient-text):
+- `background: var(--gradient-primary)` - يطبق التدرج اللوني كخلفية للنص
+- `-webkit-background-clip: text` - يقص الخلفية حسب شكل النص (للمتصفحات webkit)
+- `-webkit-text-fill-color: transparent` - يجعل لون النص شفافاً
+- `background-clip: text` - النسخة القياسية للخاصية
+
+**لماذا عملناها**: لإنشاء نظام نصي متسق وجذاب بصرياً
+
+## السطور 106-169: شريط التنقل (Navigation)
+```css
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    transition: all var(--transition-normal);
+}
+
+[data-theme="dark"] .navbar {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) var(--spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-brand i {
+    font-size: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+```
+
+**الشرح التفصيلي**:
+
+### .navbar (الشريط الرئيسي):
+- `position: fixed` - يثبت الشريط في أعلى الصفحة
+- `top: 0; left: 0; right: 0` - يمدد الشريط لعرض الصفحة كاملاً
+- `background: rgba(255, 255, 255, 0.95)` - خلفية بيضاء شبه شفافة
+- `backdrop-filter: blur(10px)` - تأثير ضبابي خلف الشريط
+- `z-index: 1000` - يضمن بقاء الشريط فوق جميع العناصر
+
+### .nav-container (حاوية التنقل):
+- `display: flex` - يستخدم Flexbox للترتيب الأفقي
+- `justify-content: space-between` - يوزع العناصر (العلامة في اليسار، القائمة في الوسط، الأزرار في اليمين)
+- `align-items: center` - يوسّط العناصر عمودياً
+
+### .nav-brand (العلامة التجارية):
+- `display: flex` - لترتيب الأيقونة والنص
+- `gap: var(--spacing-sm)` - مسافة 0.5rem بين الأيقونة والنص
+- `color: var(--primary-color)` - لون أزرق للعلامة التجارية
+
+### .nav-menu (قائمة التنقل):
+- `gap: var(--spacing-xl)` - مسافة 2rem بين عناصر القائمة
+
+### .nav-link (روابط التنقل):
+- `text-decoration: none` - يزيل الخط التحتي الافتراضي
+- `position: relative` - لإضافة الخط التحتي المخصص
+- `transition: color var(--transition-fast)` - انتقال سريع للون
+
+### تأثير الخط التحتي المتحرك:
+```css
+.nav-link::after {
+    content: '';                    /* عنصر فارغ */
+    position: absolute;             /* موضع مطلق بالنسبة للرابط */
+    bottom: -5px;                   /* 5px تحت الرابط */
+    left: 0;                        /* يبدأ من أقصى اليسار */
+    width: 0;                       /* عرض صغير في البداية */
+    height: 2px;                    /* ارتفاع الخط */
+    background: var(--primary-color); /* لون الخط */
+    transition: width var(--transition-normal); /* انتقال سلس للعرض */
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;                    /* يمتد لعرض الرابط كاملاً */
+}
+```
+
+**التأثير النهائي**: عندما تمرر الماوس على رابط، يظهر خط أزرق من اليسار إلى اليمين بشكل متحرك.
+
+**لماذا عملناها بهذه الطريقة**:
+1. **التثبيت**: بقاء الشريط visible أثناء التمرير
+2. **الشفافية**: تأثير زجاجي عصري
+3. **التنقل السلس**: تأثيرات hover محسنة
+4. **الاستجابة**: تصميم يعمل على جميع الشاشات
+5. **التمييز**: توضيح الصفحة النشطة والروابط التي يتم hover عليها
+
+هل تريدني أن أكمل شرح الـ 100 سطر التالية؟
+[٢٣/‏٩, ٢:٥٢ ص] حامد سان: # الشرح التفصيلي للـ 100 سطر التالية من الـ CSS (السطور 171-271)
+
+## السطور 171-220: أزرار وأدوات التنقل
+```css
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.theme-toggle:hover {
+    background: var(--bg-secondary);
+    transform: scale(1.1);
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.cart-icon:hover {
+    background: var(--bg-secondary);
+    transform: scale(1.1);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--danger-color);
+    color: white;
+    border-radius: var(--radius-full);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.login-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.login-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-heavy);
+    min-width: 200px;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: var(--spacing-sm);
+    text-decoration: none;
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+}
+
+.user-dropdown a:hover {
+    background: var(--bg-secondary);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-normal);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .nav-actions (حاوية الأزرار):
+- `gap: var(--spacing-md)` - مسافة 1rem بين الأزرار
+
+### .theme-toggle (زر تبديل السمة):
+- `background: none` - إزالة الخلفية الافتراضية
+- `border: none` - إزالة الحدود الافتراضية
+- `border-radius: var(--radius-full)` - يجعل الزر دائرياً
+- `transform: scale(1.1)` - تكبير بسيط عند hover
+
+### .cart-icon (أيقونة السلة):
+- `position: relative` - للسماح بوضع العداد بشكل مطلق
+- تأثير hover مشابه لزر السمة
+
+### .cart-count (عداد السلة):
+- `position: absolute` - وضع مطلق داخل الأيقونة
+- `top: -5px; right: -5px` - يضع العداد في الزاوية العلوية اليمنى
+- `background: var(--danger-color)` - لون أحمر لجذب الانتباه
+- `width: 20px; height: 20px` - حجم دائري صغير
+
+### .login-btn (زر تسجيل الدخول):
+- `padding: var(--spacing-sm) var(--spacing-lg)` - حشوة 0.5rem عمودي، 1.5rem أفقي
+- `transform: translateY(-2px)` - حركة للأعلى عند hover
+- `box-shadow: var(--shadow-medium)` - إضافة ظل للعمق
+
+### .user-dropdown (قائمة المستخدم):
+- `position: absolute` - وضع مطلق بالنسبة لحاوية الأب
+- `top: 100%` - يبدأ مباشرة تحت زر المستخدم
+- `box-shadow: var(--shadow-heavy)` - ظل قوي للطفو فوق المحتوى
+
+### .nav-toggle (زر القائمة للجوال):
+- `display: none` - مخفي افتراضياً (يظهر فقط في الشاشات الصغيرة)
+- `flex-direction: column` - يرتبب الشرائط عمودياً
+- `gap: 4px` - مسافة بين الشرائط
+
+## السطور 222-271: قسم البطل (Hero Section)
+```css
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-primary);
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.1;
+}
+
+.hero-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+    background-size: 100px 100px, 80px 80px, 120px 120px;
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-lg);
+    animation: slideInUp 1s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0.9;
+    animation: slideInUp 1s ease-out 0.2s both;
+}
+
+.hero-search {
+    margin-bottom: var(--spacing-2xl);
+    animation: slideInUp 1s ease-out 0.4s both;
+}
+```
+
+**الشرح التفصيلي**:
+
+### .hero (القسم الرئيسي):
+- `min-height: 100vh` - يغطي ارتفاع الشاشة بالكامل
+- `display: flex` + `align-items: center` - يوسّط المحتوى عمودياً
+- `overflow: hidden` - يخفي أي محتوى يخرج عن الحدود
+
+### .hero-background و .hero-particles (الخلفية المتحركة):
+- `position: absolute` - يغطي القسم كاملاً
+- `background-image` مع `radial-gradient` - ينشئ دوائر متعددة بأحجام مختلفة
+- `background-size` - يحدد أحجام وأنماط توزيع الدوائر
+- `animation: float` - حركة تذبذب بطيئة لأعلى ولأسفل
+
+### @keyframes float (الحركة التذبذبية):
+- `0%, 100%` - الوضع الطبيعي
+- `50%` - يرتفع 20px للأعلى
+- `ease-in-out` - تسارع وتخفيف سلس
+- `infinite` - يتكرر إلى ما لا نهاية
+
+### .hero-content (محتوى البطل):
+- `z-index: 2` - يضمن بقاء المحتوى فوق الخلفية
+- `color: white` - نص أبيض على الخلفية الملونة
+- `max-width: 800px` - يحدد عرضاً أقصى للمحتوى
+
+### العناوين والحركات:
+- `.hero-title` - حجم كبير (3.5rem = 56px)
+- `animation: slideInUp` - حركة دخول من الأسفل
+- `0.2s both` و `0.4s both` - تأخير في بدء الحركة لكل عنصر
+
+**التأثير النهائي**: قسم بطول الشاشة كاملة مع خلفية متدرجة وجسيمات متحركة، وعناصر تظهر بشكل متتابع مع حركات سلسة.
+
+**لماذا عملناها بهذه الطريقة**:
+1. **التأثير البصري**: خلفية متحركة تجذب الانتباه
+2. **الترتيب الزمني**: ظهور العناصر بتسلسل محسوب
+3. **الاستجابة**: يعمل على جميع أحجام الشاشات
+4. **الأداء**: استخدام CSS animations بدلاً من JavaScript للأداء الأفضل
+
+هل تريدني أن أكمل شرح الـ 100 سطر التالية؟
+[٢٣/‏٩, ٢:٥٢ ص] حامد سان: # الشرح التفصيلي للـ 100 سطر التالية من الـ CSS (السطور 273-373)
+
+## السطور 273-320: شريط البحث والإحصائيات
+```css
+.search-container {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    padding: var(--spacing-sm);
+    backdrop-filter: blur(10px);
+}
+
+.search-container input {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: var(--spacing-md);
+    color: white;
+    font-size: 1rem;
+}
+
+.search-container input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-btn {
+    background: var(--secondary-color);
+    border: none;
+    border-radius: var(--radius-full);
+    padding: var(--spacing-md);
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.search-btn:hover {
+    background: #059669;
+    transform: scale(1.05);
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-2xl);
+    animation: slideInUp 1s ease-out 0.6s both;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+```
+
+**الشرح التفصيلي**:
+
+### .search-container (حاوية البحث):
+- `max-width: 500px` - يحدد عرضاً أقصى للبحث
+- `background: rgba(255, 255, 255, 0.1)` - خلفية بيضاء شفافة
+- `backdrop-filter: blur(10px)` - تأثير ضبابي زجاجي
+- `border-radius: var(--radius-full)` - حواف دائرية كاملة
+
+### .search-container input (حقل الإدخال):
+- `flex: 1` - يأخذ المساحة المتبقية في الحاوية
+- `background: none` - إزالة الخلفية الافتراضية
+- `color: white` - نص أبيض
+- `::placeholder` - تخصيص لون النص التوضيحي
+
+### .search-btn (زر البحث):
+- `background: var(--secondary-color)` - لون أخضر
+- `transform: scale(1.05)` - تكبير بسيط عند hover
+- `#059669` - لون أخضر أغمق للـ hover
+
+### .hero-stats (الإحصائيات):
+- `justify-content: center` - توسيط الأفقي
+- `gap: var(--spacing-2xl)` - مسافة كبيرة بين العناصر (3rem)
+- `animation: slideInUp 1s ease-out 0.6s both` - حركة دخول متأخرة
+
+### @keyframes slideInUp (حركة الدخول):
+- `from` - يبدأ غير مرئي ومزاح 30px لأسفل
+- `to` - يصبح مرئياً وفي مكانه الطبيعي
+- `both` - يحتفظ بالخصائص النهائية بعد انتهاء الحركة
+
+## السطور 322-373: تنسيقات الأقسام والعناوين
+```css
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+}
+
+.networks-section {
+    padding: var(--spacing-2xl) 0;
+    background: var(--bg-secondary);
+}
+
+.filters-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+    padding: var(--spacing-lg);
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-medium);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.filter-group select {
+    padding: var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.networks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .section-header (رأس القسم):
+- `text-align: center` - توسيط النص
+- `margin-bottom: var(--spacing-2xl)` - هامش سفلي كبير (3rem)
+
+### .networks-section (قسم الشبكات):
+- `padding: var(--spacing-2xl) 0` - حشوة علوية وسفلية كبيرة
+- `background: var(--bg-secondary)` - خلفية مختلفة عن المحتوى الرئيسي
+
+### .filters-container (حاوية الفلاتر):
+- `display: grid` - يستخدم CSS Grid للتخطيط
+- `grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))` - تخطيط متجاوب:
+  - `auto-fit` - يملأ المساحة المتاحة
+  - `minmax(200px, 1fr)` - عرض أدنى 200px، أقصى جزء متساوٍ
+- `box-shadow: var(--shadow-medium)` - إضافة ظل للعمق
+
+### .filter-group (مجموعة الفلتر):
+- `flex-direction: column` - ترتيب عمودي للتسمية والقائمة
+- `gap: var(--spacing-sm)` - مسافة صغيرة بين العناصر
+
+### .filter-group select (قائمة الاختيار):
+- `transition: border-color` - انتقال سلس للون الحدود
+- `:focus` - عند التركيز على الحقل:
+  - `outline: none` - إزالة الحدود الافتراضية
+  - `border-color: var(--primary-color)` - تغيير لون الحدود للأزرق
+
+### .networks-grid (شبكة البطاقات):
+- `grid-template-columns: repeat(auto-fill, minmax(350px, 1fr))`:
+  - `auto-fill` - يملأ الصف بالكامل حتى لو كانت البطاقات أقل
+  - `minmax(350px, 1fr)` - عرض أدنى 350px، أقصى جزء متساوٍ
+- `gap: var(--spacing-xl)` - مسافة كبيرة بين البطاقات (2rem)
+
+**لماذا عملناها بهذه الطريقة**:
+
+### لشريط البحث:
+1. **التصميم الزجاجي**: `backdrop-filter` لتأثير عصري
+2. **الاستجابة**: `max-width` مع `margin: 0 auto` للتوسيط
+3. **التجربة**: تأثيرات hover محسنة
+
+### للفلاتر:
+1. **التخطيط المتجاوب**: Grid مع `auto-fit` يتكيف مع الشاشات المختلفة
+2. **التجسيد المرئي**: `box-shadow` و `border-radius` لمظهر حديث
+3. **سهولة الاستخدام**: تأثيرات focus واضحة
+
+### للشبكة:
+1. **التكيف التلقائي**: `auto-fill` يملأ المساحة تلقائياً
+2. **الحجم المناسب**: `minmax(350px, 1fr)` يحافظ على حجم مقروء للبطاقات
+3. **المسافات**: `gap` كبير يمنع الازدحام البصري
+
+**الميزات المتقدمة المستخدمة**:
+- **CSS Grid**: للتخطيطات المعقدة والمتجاوبة
+- **CSS Functions**: `minmax()`, `repeat()`, `auto-fit`
+- **Backdrop Filter**: للتأثيرات الزجاجية
+- **CSS Animations**: للحركات المتسلسلة
+
+هل تريدني أن أكمل شرح الـ 100 سطر التالية؟
+[٢٣/‏٩, ٢:٥٢ ص] حامد سان: # الشرح التفصيلي للـ 100 سطر التالية من الـ CSS (السطور 375-475)
+
+## السطور 375-425: بطاقات الشبكات وتصميمها
+```css
+.network-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.network-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.network-image {
+    height: 200px;
+    background: var(--gradient-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+}
+
+.network-content {
+    padding: var(--spacing-lg);
+}
+
+.network-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: var(--spacing-md);
+}
+
+.network-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.network-area {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.network-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.stars {
+    color: var(--accent-color);
+}
+
+.network-description {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-secondary);
+}
+
+.network-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.feature-tag {
+    background: var(--bg-secondary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .network-card (البطاقة الرئيسية):
+- `overflow: hidden` - يخفي أي محتوى يخرج عن الحواف الدائرية
+- `transition: all var(--transition-normal)` - انتقال سلس لجميع الخصائص
+- `cursor: pointer` - يغير شكل المؤشر إلى يد للإشارة للنقر
+
+### تأثير Hover على البطاقة:
+- `transform: translateY(-5px)` - يرفع البطاقة 5px للأعلى
+- `box-shadow: var(--shadow-heavy)` - يزيد الظل للعمق البصري
+
+### .network-image (صورة البطاقة):
+- `height: 200px` - ارتفاع ثابت للصورة
+- `background: var(--gradient-accent)` - تدرج لوني بدلاً من صورة حقيقية
+- `font-size: 3rem` - حجم كبير للأيقونة
+
+### .network-header (رأس البطاقة):
+- `justify-content: space-between` - الاسم في اليسار، التقييم في اليمين
+- `align-items: start` - محاذاة من الأعلى (مهم للعربية)
+
+### .network-rating (التقييم):
+- `gap: var(--spacing-xs)` - مسافة صغيرة بين النجوم والرقم
+- `.stars` - لون برتقالي للنجوم
+
+### .network-features (الميزات):
+- `flex-wrap: wrap` - يسمح بلف العناصر لسطر جديد
+- `gap: var(--spacing-sm)` - مسافة بين الوسوم
+
+### .feature-tag (وسوم الميزات):
+- `border-radius: var(--radius-full)` - حواف دائرية كاملة
+- `font-size: 0.8rem` - حجم خط صغير للوسوم
+
+## السطور 427-475: تذييل البطاقات وأزرار التحميل
+```css
+.network-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.network-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.view-plans-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.view-plans-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.load-more-container {
+    text-align: center;
+}
+
+.load-more-btn {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-md) var(--spacing-2xl);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all var(--transition-fast);
+}
+
+.load-more-btn:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .network-footer (تذييل البطاقة):
+- `justify-content: space-between` - السعر في اليسار، الزر في اليمين
+- `align-items: center` - توسيط عمودي للعناصر
+
+### .network-price (السعر):
+- `color: var(--primary-color)` - لون أزرق لجذب الانتباه للسعر
+- `font-weight: 700` - نص غامق للأهمية
+
+### .view-plans-btn (زر عرض الباقات):
+- `padding: var(--spacing-sm) var(--spacing-lg)` - 0.5rem عمودي، 1.5rem أفقي
+- `border-radius: var(--radius-full)` - شكل دائري كامل
+- `transform: scale(1.05)` - تكبير بسيط عند hover
+
+### .load-more-container (حاوية زر التحميل):
+- `text-align: center` - توسيط الزر أفقيًا
+
+### .load-more-btn (زر تحميل المزيد):
+- `padding: var(--spacing-md) var(--spacing-2xl)` - 1rem عمودي، 3rem أفقي
+- `font-size: 1.1rem` - حجم نص أكبر للأهمية
+- `transform: translateY(-2px)` - حركة طفيفة للأعلى
+- `box-shadow: var(--shadow-medium)` - إضافة ظل للعمق
+
+**لماذا عملناها بهذه الطريقة**:
+
+### لتصميم البطاقات:
+1. **التسلسل الهرمي البصري**:
+   - الصورة الكبيرة أولاً
+   - ثم العنوان والمعلومات الأساسية
+   - ثم الوصف والميزات
+   - أخيراً السعر والزر
+
+2. **التفاعلية**:
+   - تأثيرات hover محسنة
+   - مؤشر يد للإشارة للنقر
+   - حركات سلسة
+
+3. **التنظيم**:
+   - استخدام Flexbox للترتيب الداخلي
+   - مسافات متسقة باستخدام المتغيرات
+   - ألوان متناسقة مع النظام
+
+### للوسوم والميزات:
+1. **التجميع البصري**: وسوم دائرية لمجموعة الميزات
+2. **المرونة**: `flex-wrap: wrap` يتكيف مع المحتوى
+3. **التمايز**: أحجام وألوان مختلفة عن النص العادي
+
+### للأزرار:
+1. **التسلسل الهرمي**:
+   - زر أساسي (أزرق) داخل البطاقة
+   - زر ثانوي (أخضر) لتحميل المزيد
+
+2. **التجربة**:
+   - تأثيرات hover مختلفة لكل زر
+   - حركات تعزز الشعور بالتفاعل
+
+**المبادئ التصميمية المستخدمة**:
+- **Contrast**: تباين بين العناصر المهمة والعادية
+- **Proximity**: تجميع العناصر المرتبطة معاً
+- **Alignment**: محاذاة دقيقة للعناصر
+- **Repetition**: تكرار الأنماط للاتساق
+- **White Space**: مسافات مناسبة للراحة البصرية
+
+هل تريدني أن أكمل شرح الـ 100 سطر التالية؟
+[٢٣/‏٩, ٢:٥٢ ص] حامد سان: # الشرح التفصيلي للـ 100 سطر التالية من الـ CSS (السطور 477-577)
+
+## السطور 477-525: قسم الخريطة التفاعلية
+```css
+.map-section {
+    padding: var(--spacing-2xl) 0;
+    background: var(--bg-primary);
+}
+
+.map-container {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+}
+
+.interactive-map {
+    height: 400px;
+    position: relative;
+}
+
+.map-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-secondary);
+    color: white;
+    position: relative;
+}
+
+.map-placeholder i {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.map-markers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.marker {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    animation: pulse 2s infinite;
+}
+
+.marker:hover {
+    transform: scale(1.2);
+}
+
+.marker-tooltip {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    white-space: nowrap;
+    box-shadow: var(--shadow-medium);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.marker:hover .marker-tooltip {
+    opacity: 1;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+```
+
+**الشرح التفصيلي**:
+
+### .map-section (قسم الخريطة):
+- `padding: var(--spacing-2xl) 0` - حشوة علوية وسفلية كبيرة (3rem)
+- `background: var(--bg-primary)` - خلفية تختلف عن الأقسام المجاورة
+
+### .map-container (حاوية الخريطة):
+- `background: var(--bg-secondary)` - خلفية فاتحة للتمييز
+- `overflow: hidden` - يخفي أي محتوى يخرج عن الحواف الدائرية
+
+### .interactive-map (الخريطة نفسها):
+- `height: 400px` - ارتفاع ثابت للخريطة
+- `position: relative` - لتحديد موقع العلامات بشكل مطلق داخلها
+
+### .map-placeholder (نموذج الخريطة):
+- `background: var(--gradient-secondary)` - تدرج وردي-أحمر
+- `position: relative` - لتحديد موقع العلامات بداخله
+
+### .marker (العلامات على الخريطة):
+- `position: absolute` - وضع مطلق داخل الخريطة
+- `animation: pulse 2s infinite` - تأثير النبض المستمر
+- `transform: scale(1.2)` - تكبير عند hover
+
+### .marker-tooltip (تلميح العلامة):
+- `bottom: 50px` - يظهر فوق العلامة بـ 50px
+- `left: 50%; transform: translateX(-50%)` - توسيط أفقي
+- `opacity: 0` - مخفي افتراضياً
+- `pointer-events: none` - لا يتفاعل مع الماوس
+
+### @keyframes pulse (تأثير النبض):
+- `0%` - ظل صغير بكامل الشفافية
+- `70%` - ظل كبير بشفافية صفر (غير مرئي)
+- `100%` - يعود للظل الصغير
+
+## السطور 527-577: قسم "عن الموقع" والميزات
+```css
+.about-section {
+    padding: var(--spacing-2xl) 0;
+    background: var(--bg-secondary);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.feature-item {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-medium);
+    transition: transform var(--transition-normal);
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+}
+
+.feature-item i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.feature-item h3 {
+    margin-bottom: var(--spacing-sm);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .about-section (قسم عن الموقع):
+- `background: var(--bg-secondary)` - خلفية مختلفة للتمييز
+- مشابه لـ `.networks-section` ولكن بمحتوى مختلف
+
+### .about-content (محتوى القسم):
+- `max-width: 800px` - يحدد عرضاً أقصى للمحتوى
+- `text-align: center` - توسيط جميع النصوص
+
+### .features-grid (شبكة الميزات):
+- `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))`:
+  - `auto-fit` - يملأ المساحة المتاحة
+  - `minmax(250px, 1fr)` - عرض أدنى 250px
+- `gap: var(--spacing-xl)` - مسافة كبيرة بين العناصر (2rem)
+
+### .feature-item (بطاقة الميزة):
+- `padding: var(--spacing-lg)` - حشوة داخلية (1.5rem)
+- `box-shadow: var(--shadow-medium)` - ظل للعمق البصري
+- `transition: transform` - انتقال سلس للحركة فقط
+
+### تأثير Hover على بطاقات الميزات:
+- `transform: translateY(-5px)` - يرفع البطاقة قليلاً
+- بدون تغيير الظل (يختلف عن بطاقات الشبكات)
+
+### .feature-item i (أيقونات الميزات):
+- `font-size: 3rem` - حجم كبير للأيقونات
+- `color: var(--primary-color)` - لون أزرق متناسق
+
+**لماذا عملناها بهذه الطريقة**:
+
+### للخريطة التفاعلية:
+1. **التجسيد المرئي**:
+   - تأثير النبض يجذب الانتباه للعلامات
+   - التلميحات تظهر معلومات إضافية
+   - ألوان متدرجة للخلفية
+
+2. **التفاعلية**:
+   - العلامات قابلة للنقرب
+   - تأثيرات hover محسنة
+   - حركات سلسة
+
+3. **التخطيط**:
+   - استخدام `position: absolute` للعلامات
+   - تلميحات موضوعة بدقة
+
+### لقسم "عن الموقع":
+1. **التصميم المتكرر**:
+   - نفس نمط الأقسام الأخرى للاتساق
+   - شبكة بطاقات مشابهة ولكن بمحتوى مختلف
+
+2. **التمييز البصري**:
+   - أيقونات كبيرة وجذابة
+   - حركات خفيفة عند hover
+   - تخطيط شبكي متجاوب
+
+3. **التسلسل الهرمي**:
+   - أيقونة كبيرة
+   - عنوان واضح
+   - وصف مختصر
+
+**الميزات التقنية المستخدمة**:
+
+### في الخريطة:
+- **CSS Animations**: `pulse` effect
+- **Positioning**: `absolute` positioning for markers
+- **Transforms**: `scale()` and `translate()`
+- **Transitions**: smooth hover effects
+
+### في قسم الميزات:
+- **CSS Grid**: `auto-fit` with `minmax()`
+- **Box Model**: consistent padding and margins
+- **Visual Hierarchy**: icon → title → description
+
+**اعتبارات تجربة المستخدم**:
+1. **الإدراك البصري**: العلامات النابضة توجه الانتباه
+2. **التفاعل**: تلميحات توفر معلومات بدون إرباك
+3. **الاتساق**: أنماط متشابهة عبر الأقسام المختلفة
+4. **الأداء**: CSS-only animations أفضل من JavaScript
+
+هل تريدني أن أكمل شرح الـ 100 سطر التالية؟
+[٢٣/‏٩, ٢:٥٢ ص] حامد سان: # الشرح التفصيلي للـ 100 سطر التالية من الـ CSS (السطور 579-679)
+
+## السطور 579-625: قسم الاتصال ونموذج التواصل
+```css
+.contact-section {
+    padding: var(--spacing-2xl) 0;
+    background: var(--bg-primary);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    width: 40px;
+    text-align: center;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.contact-form button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.contact-form button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .contact-section (قسم الاتصال):
+- `background: var(--bg-primary)` - خلفية تختلف عن القسم السابق
+- نفس نمط الحشوة مثل الأقسام الأخرى
+
+### .contact-content (محتوى الاتصال):
+- `display: grid` - يستخدم Grid لتخطيط من عمودين
+- `grid-template-columns: 1fr 1fr` - عمودين متساويين في العرض
+- `max-width: 1000px` - عرض أقصى أكبر من الأقسام الأخرى
+
+### .contact-info (معلومات الاتصال):
+- `flex-direction: column` - ترتيب عمودي لعناصر الاتصال
+- `gap: var(--spacing-lg)` - مسافة 1.5rem بين العناصر
+
+### .contact-item (عنصر الاتصال):
+- `align-items: center` - توسيط عمودي للأيقونة والنص
+- `gap: var(--spacing-md)` - مسافة 1rem بين الأيقونة والنص
+- `background: var(--bg-secondary)` - خلفية متميزة
+
+### .contact-item i (أيقونات الاتصال):
+- `width: 40px` - عرض ثابت للأيقونات للمحاذاة
+- `text-align: center` - توسيط الأيقونة أفقيًا
+
+### .contact-form (نموذج الاتصال):
+- `flex-direction: column` - ترتيب عمودي للحقول
+- `gap: var(--spacing-md)` - مسافة 1rem بين الحقول
+
+### حقول الإدخال (input, textarea):
+- `border: 1px solid var(--border-color)` - حد خفيف
+- `transition: border-color` - انتقال سلس للون الحدود
+- `:focus` - عند التركيز:
+  - `outline: none` - إزالة الحد الافتراضي
+  - `border-color: var(--primary-color)` - لون أزرق للتمييز
+
+### زر الإرسال:
+- `transform: translateY(-2px)` - حركة طفيفة للأعلى
+- بدون `box-shadow` مختلف عن الأزرار الأخرى
+
+## السطور 627-679: التذييل (Footer)
+```css
+.footer {
+    background: var(--bg-tertiary);
+    padding: var(--spacing-2xl) 0 var(--spacing-lg);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-section h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-section ul li a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer-section ul li a:hover {
+    color: var(--primary-color);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.social-links a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .footer (التذييل الرئيسي):
+- `background: var(--bg-tertiary)` - خلفية أغمق من الأقسام الأخرى
+- `padding: var(--spacing-2xl) 0 var(--spacing-lg)` - حشوة علوية كبيرة، سفلية صغيرة
+
+### .footer-content (محتوى التذييل):
+- `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))` - تخطيط متجاوب
+- `gap: var(--spacing-2xl)` - مسافة كبيرة بين الأعمدة (3rem)
+
+### .footer-brand (العلامة التجارية في التذييل):
+- مشابه لـ `.nav-brand` ولكن بحجم أصغر
+- `margin-bottom: var(--spacing-md)` - هامش سفلي للفصل
+
+### .footer-section (أقسام التذييل):
+- `list-style: none` - إزالة النقاط الافتراضية للقوائم
+- `margin-bottom: var(--spacing-sm)` - مسافة بين عناصر القائمة
+
+### روابط التذييل:
+- `color: var(--text-secondary)` - لون ثانوي أقل وضوحاً
+- `transition: color` - انتقال سلس للون فقط
+- `:hover` - يتغير إلى اللون الأساسي
+
+### .social-links (روابط التواصل الاجتماعي):
+- `display: flex` - ترتيب أفقي للأيقونات
+- `gap: var(--spacing-md)` - مسافة 1rem بين الأيقونات
+
+### .social-links a (أيقونات التواصل):
+- `width: 40px; height: 40px` - مربعات متساوية الأبعاد
+- `border-radius: var(--radius-full)` - شكل دائري كامل
+- `transform: translateY(-2px)` - حركة للأعلى
+- `box-shadow: var(--shadow-medium)` - إضافة ظل
+
+### .footer-bottom (القسم السفلي للتذييل):
+- `border-top: 1px solid var(--border-color)` - خط فاصل علوي
+- `color: var(--text-secondary)` - لون باهت للنص
+
+**لماذا عملناها بهذه الطريقة**:
+
+### لقسم الاتصال:
+1. **التخطيط المزدوج**: معلومات الاتصال + نموذج التواصل
+2. **التمايز البصري**: خلفيات مختلفة للعناصر
+3. **التجربة**: تأثيرات focus واضحة للحقول
+
+### للتذييل:
+1. **التنظيم الهيكلي**: شبكة من الأقسام المنطقية
+2. **التسلسل الهرمي**: علامة تجارية → روابط → وسائل تواصل → معلومات قانونية
+3. **التفاعل**: تأثيرات hover متسقة ولكن مناسبة للتذييل
+
+**المبادئ التصميمية**:
+
+### لقسم الاتصال:
+- **Proximity**: تجميع العناصر المرتبطة
+- **Alignment**: محاذاة دقيقة للأيقونات والنص
+- **Contrast**: تمايز بين الحقول والخلفية
+
+### للتذييل:
+- **Repetition**: تكرار أنماط التنقل ولكن بتعديلات
+- **Unity**: تصميم موحد مع بقية الموقع
+- **Balance**: توزيع متوازن للمحتوى
+
+**اعتبارات تقنية**:
+
+### لقسم الاتصال:
+- **CSS Grid**: لتخطيط العمودين
+- **Form Styling**: تخصيص كامل للحقول والأزرار
+- **Accessibility**: تأثيرات focus واضحة
+
+### للتذييل:
+- **Responsive Grid**: `auto-fit` مع `minmax()`
+- **Flexbox**: للعناصر الداخلية
+- **Consistent Spacing**: استخدام متغيرات المسافات
+
+هل تريدني أن أكمل شرح الـ 100 سطر التالية (النماذج والأنماط الإضافية)؟
+[٢٣/‏٩, ٢:٥٢ ص] حامد سان: # الشرح التفصيلي للـ 100 سطر التالية من الـ CSS (السطور 681-781)
+
+## السطور 681-730: النماذج (Modals) وتصميمها
+```css
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--bg-primary);
+    margin: 5% auto;
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-xl);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+.modal-content.large {
+    max-width: 800px;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.close:hover {
+    color: var(--danger-color);
+}
+
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.modal form input,
+.modal form select {
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.modal form button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background var(--transition-fast);
+}
+
+.modal form button:hover {
+    background: var(--primary-dark);
+}
+```
+
+**الشرح التفصيلي**:
+
+### .modal (الخلفية الشفافة):
+- `display: none` - مخفي افتراضياً (يظهر عبر JavaScript)
+- `position: fixed` - يثبت فوق كل المحتوى
+- `z-index: 2000` - أعلى من شريط التنقل (1000)
+- `backdrop-filter: blur(5px)` - تأثير ضبابي خلف النافذة
+
+### .modal-content (نافذة النموذج):
+- `margin: 5% auto` - يوسّط النافذة مع هامش علوي 5%
+- `max-width: 500px` - عرض قياسي للنماذج
+- `animation: modalSlideIn` - حركة دخول من الأعلى
+
+### .modal-content.large (النوافذ الكبيرة):
+- `max-width: 800px` - لعرض التفاصيل الكاملة (مثل تفاصيل الشبكة)
+
+### @keyframes modalSlideIn (حركة الدخول):
+- `from` - يبدأ غير مرئي ومزاح 50px لأعلى
+- `to` - يصبح مرئياً وفي مكانه الطبيعي
+- `ease-out` - يبدأ سريعاً ثم يبطئ
+
+### .close (زر الإغلاق):
+- `position: absolute` - وضع مطلق داخل النافذة
+- `top/right: var(--spacing-md)` - مسافة 1rem من الحواف
+- `font-size: 2rem` - حجم كبير (X) للرؤية الواضحة
+- `:hover` - يتغير للون الأحمر للتحذير
+
+### نماذج النوافذ:
+- `gap: var(--spacing-md)` - مسافة 1rem بين الحقول
+- الحقول تستخدم نفس أنماط نموذج الاتصال ولكن بتعديلات بسيطة
+
+## السطور 732-781: مؤشر التحميل والاستجابة للجوال
+```css
+.loading-spinner {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--bg-secondary);
+    border-top: 5px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin 

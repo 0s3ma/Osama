@@ -1,0 +1,7 @@
+[
+    {"id": 101, "type": "Single", "price": 50, "status": "available"},
+    {"id": 102, "type": "Double", "price": 80, "status": "available"},
+    {"id": 103, "type": "Suite", "price": 150, "status": "available"},
+    {"id": 201, "type": "Single", "price": 50, "status": "available"},
+    {"id": 202, "type": "Double", "price": 80, "status": "available"}
+]

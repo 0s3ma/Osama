@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>سلة المشتريات - LAN Marketplace</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 1rem 2rem;
+        }
+        
+        .cart-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .cart-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        .cart-items {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .cart-summary {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-medium);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            background: var(--bg-primary);
+            transition: all var(--transition-fast);
+        }
+        
+        .cart-item:hover {
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-features {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .feature-tag {
+            background: var(--bg-tertiary);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .item-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            padding: 0.5rem;
+        }
+        
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .quantity-display {
+            width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .item-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .remove-btn {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .remove-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .summary-row:last-child {
+            border-bottom: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .checkout-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .payment-methods {
+            margin-top: 2rem;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .payment-method:hover,
+        .payment-method.selected {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        
+        .continue-shopping {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .continue-shopping:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .item-controls {
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-network-wired"></i>
+                <span>LAN Marketplace</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="index.html#networks" class="nav-link">الشبكات</a>
+                <a href="index.html#about" class="nav-link">عن الموقع</a>
+                <a href="index.html#contact" class="nav-link">اتصل بنا</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="cart-icon active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="login-btn" id="loginBtn">تسجيل الدخول</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>سلة المشتريات</h1>
+            <p>راجع باقاتك المختارة وأكمل عملية الشراء</p>
+        </div>
+
+        <div class="cart-content" id="cartContent">
+            <!-- Cart items will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content large">
+            <span class="close" id="closePaymentModal">&times;</span>
+            <h2>إتمام عملية الدفع</h2>
+            
+            <div class="payment-methods">
+                <h3>اختر طريقة الدفع:</h3>
+                
+                <div class="payment-method" data-method="yemen_wallet">
+                    <div class="payment-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <h4>المحفظة اليمنية</h4>
+                        <p>ادفع باستخدام محفظتك اليمنية (يمن موبايل، سبأفون، MTN)</p>
+                    </div>
+                </div>
+                
+                <div class="payment-method" data-method="amcode_card">
+                    <div class="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h4>بطاقة AMCode</h4>
+                        <p>ادفع باستخدام بطاقة AMCode المدفوعة مسبقاً</p>
+                    </div>
+                </div>
+                
+                <div class="payment-method" data-method="bank_transfer">
+                    <div class="payment-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div>
+                        <h4>تحويل بنكي</h4>
+                        <p>تحويل مباشر من حسابك البنكي</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Form -->
+            <div id="paymentForm" style="display: none; margin-top: 2rem;">
+                <div id="walletForm" class="payment-form-section">
+                    <h4>بيانات المحفظة اليمنية</h4>
+                    <div style="margin-bottom: 1rem;">
+                        <label>اختر المحفظة:</label>
+                        <select style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                            <option value="yemen-mobile">يمن موبايل</option>
+                            <option value="sabafon">سبأفون</option>
+                            <option value="mtn">MTN</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label>رقم المحفظة:</label>
+                        <input type="tel" placeholder="777123456" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                    </div>
+                </div>
+                
+                <div id="cardForm" class="payment-form-section">
+                    <h4>بيانات بطاقة AMCode</h4>
+                    <div style="margin-bottom: 1rem;">
+                        <label>رقم البطاقة:</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="flex: 1;">
+                            <label>تاريخ الانتهاء:</label>
+                            <input type="text" placeholder="MM/YY" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label>رمز الأمان:</label>
+                            <input type="text" placeholder="123" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="bankForm" class="payment-form-section">
+                    <h4>بيانات التحويل البنكي</h4>
+                    <div style="margin-bottom: 1rem;">
+                        <label>اسم البنك:</label>
+                        <select style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                            <option value="cac">البنك التجاري اليمني</option>
+                            <option value="nbc">البنك الأهلي اليمني</option>
+                            <option value="ib">البنك الإسلامي اليمني</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label>رقم الحساب:</label>
+                        <input type="text" placeholder="123456789" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                    </div>
+                </div>
+                
+                <button class="checkout-btn" id="processPaymentBtn">
+                    <i class="fas fa-credit-card"></i>
+                    إتمام الدفع
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div style="text-align: center; padding: 2rem;">
+                <div style="font-size: 4rem; color: var(--success-color); margin-bottom: 1rem;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>تم الدفع بنجاح!</h2>
+                <p>شكراً لك، تم إتمام عملية الشراء بنجاح</p>
+                <div style="background: var(--bg-secondary); padding: 1rem; border-radius: var(--radius-lg); margin: 1rem 0;">
+                    <p><strong>رقم الطلب:</strong> <span id="orderNumber"></span></p>
+                    <p><strong>المبلغ المدفوع:</strong> <span id="paidAmount"></span> ريال</p>
+                </div>
+                <button class="continue-shopping" onclick="window.location.href='index.html'">
+                    العودة للرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize theme and cart
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const themeIcon = document.querySelector('#themeToggle i');
+        themeIcon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        // Mock cart data
+        let cart = [
+            {
+                id: 1,
+                networkId: 1,
+                planId: 2,
+                networkName: "شبكة صنعاء السريعة",
+                planName: "الباقة المتوسطة",
+                speed: "25 Mbps",
+                price: 5000,
+                duration: "شهر",
+                quantity: 1,
+                features: ["إنترنت غير محدود", "دعم فني 24/7", "راوتر مجاني"]
+            },
+            {
+                id: 2,
+                networkId: 2,
+                planId: 5,
+                networkName: "شبكة عدن المتقدمة",
+                planName: "الباقة العائلية",
+                speed: "20 Mbps",
+                price: 4500,
+                duration: "شهر",
+                quantity: 2,
+                features: ["إنترنت غير محدود", "حماية للأطفال", "راوتر مجاني"]
+            }
+        ];
+
+        // Load cart from localStorage if available
+        const savedCart = localStorage.getItem('cart');
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+        }
+
+        function displayCart() {
+            const cartContent = document.getElementById('cartContent');
+            const cartCount = document.getElementById('cartCount');
+            
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>سلة المشتريات فارغة</h2>
+                        <p>لم تقم بإضافة أي باقات بعد</p>
+                        <button class="continue-shopping" onclick="window.location.href='index.html#networks'">
+                            تصفح الشبكات
+                        </button>
+                    </div>
+                `;
+                cartCount.textContent = '0';
+                return;
+            }
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartCount.textContent = totalItems;
+
+            cartContent.innerHTML = `
+                <div class="cart-items">
+                    <h2>الباقات المختارة (${totalItems})</h2>
+                    ${cart.map(item => `
+                        <div class="cart-item">
+                            <div class="item-image">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <div class="item-details">
+                                <div class="item-title">${item.networkName}</div>
+                                <div class="item-subtitle">${item.planName} - ${item.speed}</div>
+                                <div class="item-features">
+                                    ${item.features.map(feature => `<span class="feature-tag">${feature}</span>`).join('')}
+                                </div>
+                            </div>
+                            <div class="item-controls">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="quantity-display">${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <div class="item-price">${(item.price * item.quantity).toLocaleString()} ريال</div>
+                                <button class="remove-btn" onclick="removeItem(${item.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="cart-summary">
+                    <h3>ملخص الطلب</h3>
+                    <div class="summary-row">
+                        <span>المجموع الفرعي:</span>
+                        <span>${totalPrice.toLocaleString()} ريال</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>رسوم الخدمة:</span>
+                        <span>مجاني</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>الإجمالي:</span>
+                        <span>${totalPrice.toLocaleString()} ريال</span>
+                    </div>
+                    <button class="checkout-btn" onclick="openPaymentModal()">
+                        <i class="fas fa-credit-card"></i>
+                        إتمام الشراء
+                    </button>
+                    <button class="continue-shopping" onclick="window.location.href='index.html#networks'" style="margin-top: 1rem;">
+                        متابعة التسوق
+                    </button>
+                </div>
+            `;
+        }
+
+        function updateQuantity(itemId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeItem(itemId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === itemId);
+            if (item) {
+                item.quantity = newQuantity;
+                saveCart();
+                displayCart();
+            }
+        }
+
+        function removeItem(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            saveCart();
+            displayCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function openPaymentModal() {
+            document.getElementById('paymentModal').style.display = 'block';
+        }
+
+        // Payment modal functionality
+        document.getElementById('closePaymentModal').onclick = () => {
+            document.getElementById('paymentModal').style.display = 'none';
+        };
+
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                // Remove selected class from all methods
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                
+                // Add selected class to clicked method
+                this.classList.add('selected');
+                
+                // Show payment form
+                const paymentForm = document.getElementById('paymentForm');
+                const selectedMethod = this.dataset.method;
+                
+                // Hide all form sections
+                document.querySelectorAll('.payment-form-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show relevant form section
+                if (selectedMethod === 'yemen_wallet') {
+                    document.getElementById('walletForm').style.display = 'block';
+                } else if (selectedMethod === 'amcode_card') {
+                    document.getElementById('cardForm').style.display = 'block';
+                } else if (selectedMethod === 'bank_transfer') {
+                    document.getElementById('bankForm').style.display = 'block';
+                }
+                
+                paymentForm.style.display = 'block';
+            });
+        });
+
+        // Process payment
+        document.getElementById('processPaymentBtn').addEventListener('click', function() {
+            const selectedMethod = document.querySelector('.payment-method.selected');
+            if (!selectedMethod) {
+                alert('يرجى اختيار طريقة الدفع');
+                return;
+            }
+            
+            // Mock payment processing
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري المعالجة...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const orderNumber = 'ORD' + Date.now();
+                
+                // Show success modal
+                document.getElementById('paymentModal').style.display = 'none';
+                document.getElementById('orderNumber').textContent = orderNumber;
+                document.getElementById('paidAmount').textContent = totalPrice.toLocaleString();
+                document.getElementById('successModal').style.display = 'block';
+                
+                // Clear cart
+                cart = [];
+                saveCart();
+                
+                // Reset button
+                this.innerHTML = '<i class="fas fa-credit-card"></i> إتمام الدفع';
+                this.disabled = false;
+                
+            }, 2000);
+        });
+
+        // Initialize cart display
+        displayCart();
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const paymentModal = document.getElementById('paymentModal');
+            const successModal = document.getElementById('successModal');
+            
+            if (event.target === paymentModal) {
+                paymentModal.style.display = 'none';
+            }
+            if (event.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>

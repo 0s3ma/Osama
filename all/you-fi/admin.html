@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>لوحة الإدارة - LAN Marketplace</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        
+        .admin-sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            padding: 2rem 1rem;
+            border-right: 1px solid var(--border-color);
+        }
+        
+        .admin-content {
+            flex: 1;
+            padding: 2rem;
+            background: var(--bg-primary);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-medium);
+            text-align: center;
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+        }
+        
+        .admin-table {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .table-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-content {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            margin: 0 0.25rem;
+            font-size: 0.8rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .btn-edit {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-view {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-inactive {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                gap: 1rem;
+            }
+            
+            .sidebar-menu li {
+                margin-bottom: 0;
+                min-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-network-wired"></i>
+                <span>LAN Marketplace</span>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="login-btn">العودة للموقع</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <h2 style="margin-bottom: 2rem; color: var(--primary-color);">
+                <i class="fas fa-tachometer-alt"></i>
+                لوحة الإدارة
+            </h2>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" class="menu-link active" data-section="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        الإحصائيات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="networks">
+                        <i class="fas fa-network-wired"></i>
+                        إدارة الشبكات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="users">
+                        <i class="fas fa-users"></i>
+                        إدارة المستخدمين
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="orders">
+                        <i class="fas fa-shopping-cart"></i>
+                        إدارة الطلبات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="reviews">
+                        <i class="fas fa-star"></i>
+                        إدارة التقييمات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="menu-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        الإعدادات
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h1>لوحة الإحصائيات</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--primary-color);">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="stat-number">50</div>
+                        <div class="stat-label">إجمالي الشبكات</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--secondary-color);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">1,000</div>
+                        <div class="stat-label">إجمالي المستخدمين</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--accent-color);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-number">5,000</div>
+                        <div class="stat-label">إجمالي الطلبات</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--success-color);">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-number">25M</div>
+                        <div class="stat-label">إجمالي الإيرادات (ريال)</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>النشاطات الأخيرة</h3>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>النشاط</th>
+                                    <th>المستخدم</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>طلب جديد #1001</td>
+                                    <td>أحمد محمد</td>
+                                    <td>2024-03-01</td>
+                                    <td><span class="status-badge status-active">مكتمل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>تسجيل مستخدم جديد</td>
+                                    <td>فاطمة علي</td>
+                                    <td>2024-03-02</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                </tr>
+                                <tr>
+                                    <td>إضافة شبكة جديدة</td>
+                                    <td>محمد حسن</td>
+                                    <td>2024-03-03</td>
+                                    <td><span class="status-badge status-pending">قيد المراجعة</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Networks Management Section -->
+            <section id="networks" class="section">
+                <h1>إدارة الشبكات</h1>
+                
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>قائمة الشبكات</h3>
+                        <button class="login-btn">
+                            <i class="fas fa-plus"></i>
+                            إضافة شبكة جديدة
+                        </button>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم الشبكة</th>
+                                    <th>المنطقة</th>
+                                    <th>صاحب الشبكة</th>
+                                    <th>التقييم</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>صنعاء</td>
+                                    <td>أحمد محمد</td>
+                                    <td>4.8 ⭐</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>شبكة عدن المتقدمة</td>
+                                    <td>عدن</td>
+                                    <td>فاطمة علي</td>
+                                    <td>4.6 ⭐</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Management Section -->
+            <section id="users" class="section">
+                <h1>إدارة المستخدمين</h1>
+                
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>قائمة المستخدمين</h3>
+                        <button class="login-btn">
+                            <i class="fas fa-plus"></i>
+                            إضافة مستخدم
+                        </button>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>الدور</th>
+                                    <th>المنطقة</th>
+                                    <th>تاريخ التسجيل</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>أحمد محمد</td>
+                                    <td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="66070e0b030226031e070b160a034805090b">[email&#160;protected]</a></td>
+                                    <td>عميل</td>
+                                    <td>صنعاء</td>
+                                    <td>2024-01-01</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Management Section -->
+            <section id="orders" class="section">
+                <h1>إدارة الطلبات</h1>
+                
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>قائمة الطلبات</h3>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>الشبكة</th>
+                                    <th>المبلغ</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1001</td>
+                                    <td>أحمد محمد</td>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>5,000 ريال</td>
+                                    <td>2024-03-01</td>
+                                    <td><span class="status-badge status-active">مكتمل</span></td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-edit">تعديل</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Management Section -->
+            <section id="reviews" class="section">
+                <h1>إدارة التقييمات</h1>
+                
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>قائمة التقييمات</h3>
+                    </div>
+                    <div class="table-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الشبكة</th>
+                                    <th>المستخدم</th>
+                                    <th>التقييم</th>
+                                    <th>التعليق</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>شبكة صنعاء السريعة</td>
+                                    <td>أحمد محمد</td>
+                                    <td>⭐⭐⭐⭐⭐</td>
+                                    <td>خدمة ممتازة وسرعة عالية</td>
+                                    <td>2024-03-01</td>
+                                    <td>
+                                        <button class="action-btn btn-view">عرض</button>
+                                        <button class="action-btn btn-delete">حذف</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <h1>إعدادات الموقع</h1>
+                
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>الإعدادات العامة</h3>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <form class="settings-form">
+                            <div style="margin-bottom: 1rem;">
+                                <label>اسم الموقع:</label>
+                                <input type="text" value="LAN Marketplace" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label>وصف الموقع:</label>
+                                <textarea style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; height: 100px;">أول منصة يمنية لخدمات الإنترنت</textarea>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label>البريد الإلكتروني:</label>
+                                <input type="email" value="info@lanmarketplace.ye" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label>رقم الهاتف:</label>
+                                <input type="tel" value="+967 1 234 567" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                            </div>
+                            <button type="submit" class="login-btn">حفظ الإعدادات</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const themeIcon = document.querySelector('#themeToggle i');
+        themeIcon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        // Sidebar navigation
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Mock functionality for buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent;
+                alert(`تم النقر على: ${action}`);
+            });
+        });
+
+        // Settings form
+        document.querySelector('.settings-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم حفظ الإعدادات بنجاح!');
+        });
+    </script>
+</body>
+</html>
